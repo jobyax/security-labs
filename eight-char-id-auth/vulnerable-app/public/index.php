@@ -1,13 +1,20 @@
 <?php
+session_start();
+
 $erreur = '';
-$valide = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $identifiant = $_POST['identifiant'] ?? '';
-    if (preg_match('/^[A-Z]{4}[0-9]{4}$/', $identifiant)) {
-        $valide = true;
-    } else {
+    $users = json_decode(file_get_contents(__DIR__ . '/../data/users.json'), true);
+    if (!preg_match('/^[A-Z]{4}[0-9]{4}$/', $identifiant)) {
         $erreur = "Format invalide : 8 caractères, 4 lettres majuscules puis 4 chiffres (ex. ABCD1234).";
+    } elseif (!isset($users[$identifiant])) {
+        $erreur = "Identifiant inconnu.";
+    } else {
+        $_SESSION['identifiant'] = $identifiant;
+        $_SESSION['user'] = $users[$identifiant];
+        header('Location: account.php');
+        exit;
     }
 }
 ?>
@@ -21,9 +28,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <h1>Connexion</h1>
 <?php if ($erreur): ?>
     <p><?= htmlspecialchars($erreur) ?></p>
-<?php endif; ?>
-<?php if ($valide): ?>
-    <p>Identifiant valide.</p>
 <?php endif; ?>
     <form method="post" action="index.php">
         <label for="identifiant">Identifiant (8 caractères, ex. ABCD1234)</label>
