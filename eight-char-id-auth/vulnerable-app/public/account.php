@@ -1,5 +1,9 @@
 <?php
 session_start();
+if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+    http_response_code(405);
+    exit('Modification non autorisée.');
+}
 $user = $_SESSION['user'] ?? null;
 ?>
 <!doctype html>
