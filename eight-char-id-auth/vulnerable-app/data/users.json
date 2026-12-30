@@ -1,0 +1,17 @@
+{
+  "KXMP4821": {
+    "name": "Trésor Kabongo",
+    "email": "tresor.kabongo@example.com",
+    "role": "client"
+  },
+  "ZVTR9027": {
+    "name": "Grâce Ilunga",
+    "email": "grace.ilunga@example.com",
+    "role": "client"
+  },
+  "QHBD3165": {
+    "name": "Christian Mukendi",
+    "email": "christian.mukendi@example.com",
+    "role": "conseiller"
+  }
+}
